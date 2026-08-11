@@ -1,0 +1,130 @@
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 228 29% 7%;
+    --foreground: 210 40% 98%;
+
+    --card: 228 29% 10%;
+    --card-foreground: 210 40% 98%;
+
+    --popover: 228 29% 7%;
+    --popover-foreground: 210 40% 98%;
+
+    --primary: 231 80% 60%;
+    --primary-foreground: 210 40% 98%;
+
+    --secondary: 262 100% 67%;
+    --secondary-foreground: 210 40% 98%;
+
+    --muted: 228 29% 15%;
+    --muted-foreground: 215 20.2% 65.1%;
+
+    --accent: 328 100% 69%;
+    --accent-foreground: 210 40% 98%;
+
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 210 40% 98%;
+
+    --border: 215 27.9% 16.9%;
+    --input: 215 27.9% 16.9%;
+    --ring: 231 80% 60%;
+
+    --radius: 0.75rem;
+
+    --sidebar-background: 228 29% 7%;
+    --sidebar-foreground: 210 40% 98%;
+    --sidebar-primary: 231 80% 60%;
+    --sidebar-primary-foreground: 210 40% 98%;
+    --sidebar-accent: 262 100% 67%;
+    --sidebar-accent-foreground: 210 40% 98%;
+    --sidebar-border: 215 27.9% 16.9%;
+    --sidebar-ring: 231 80% 60%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-gradient-dark text-foreground bg-fixed overflow-x-hidden relative;
+    font-feature-settings: "ss01", "ss02", "cv01", "cv02", "cv03";
+  }
+
+  html {
+    @apply scroll-smooth;
+  }
+}
+
+@layer utilities {
+  .glass-panel {
+    @apply bg-glass-highlight backdrop-blur-[8px] border border-glass-border rounded-lg shadow-glass;
+    /* Reduced blur value and added will-change */
+    will-change: transform;
+    transform: translateZ(0);
+  }
+
+  .glass-panel-dark {
+    @apply bg-black/30 backdrop-blur-[8px] border border-glass-border rounded-lg shadow-glass;
+    will-change: transform;
+    transform: translateZ(0);
+  }
+
+  /* Enhanced glass effect */
+  .glass-panel-premium {
+    @apply relative bg-black/20 backdrop-blur-xl border border-white/10;
+    box-shadow: 
+      0 4px 24px -1px rgba(0, 0, 0, 0.2),
+      0 0 1px 0 rgba(255, 255, 255, 0.1) inset;
+  }
+
+  .text-gradient {
+    @apply bg-gradient-primary bg-clip-text text-transparent;
+  }
+
+  .scrollbar-hidden {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+
+  .scrollbar-hidden::-webkit-scrollbar {
+    display: none;
+  }
+
+  .noise-bg {
+    @apply before:content-[''] before:fixed before:inset-0 before:w-full before:h-full before:bg-noise-pattern before:opacity-[0.03] before:pointer-events-none before:z-[1];
+  }
+
+  /* Enhanced noise background */
+  .noise-bg-premium {
+    @apply before:content-[''] before:fixed before:inset-0 before:w-full before:h-full before:bg-noise-pattern before:opacity-[0.15] before:pointer-events-none before:z-[1];
+    background-blend-mode: overlay;
+  }
+
+  /* Button hover effect */
+  .button-hover-effect {
+    @apply relative overflow-hidden transition-all duration-300 before:absolute before:content-[''] before:inset-0 before:opacity-0 before:bg-gradient-primary before:blur-xl before:transition-opacity before:duration-300 hover:before:opacity-20;
+  }
+
+  /* Particle background */
+  .particle {
+    @apply fixed pointer-events-none opacity-[0.15];
+    animation: move linear infinite;
+  }
+
+  @keyframes move {
+    0% {
+      transform: translate(0, 0);
+    }
+    100% {
+      transform: translate(var(--move-x, 0), var(--move-y, 0));
+    }
+  }
+}
+
+
