@@ -48,23 +48,38 @@ const App = () => {
   useEffect(() => {
     const fetchScripts = async () => {
       const { data } = await supabase
-        .from('site_settings')
-        .select('ga4_script, custom_head_scripts')
+        .from("site_settings")
+        .select("ga4_script, custom_head_scripts")
         .single();
-      
-      if (data) {
-        setScripts(data);
-        
-        // Inject scripts into head
-        const head = document.head;
-        const scriptContainer = document.createElement('div');
-        scriptContainer.innerHTML = `${data.ga4_script}\n${data.custom_head_scripts}`;
-        
-        // Add each script element to head
-        Array.from(scriptContainer.children).forEach(child => {
-          head.appendChild(child);
-        });
-      }
+
+      if (!data) return;
+      setScripts(data);
+
+      const raw = `${data.ga4_script || ""}\n${data.custom_head_scripts || ""}`.trim();
+      if (!raw) return;
+
+      // Parse HTML snippets and append executable <script> tags
+      const template = document.createElement("template");
+      template.innerHTML = raw;
+
+      template.content.childNodes.forEach((node) => {
+        if (node.nodeName.toLowerCase() !== "script") {
+          if (node.nodeType === Node.ELEMENT_NODE) {
+            document.head.appendChild(node.cloneNode(true));
+          }
+          return;
+        }
+
+        const source = node as HTMLScriptElement;
+        const script = document.createElement("script");
+        for (const attr of Array.from(source.attributes)) {
+          script.setAttribute(attr.name, attr.value);
+        }
+        if (source.textContent) {
+          script.textContent = source.textContent;
+        }
+        document.head.appendChild(script);
+      });
     };
 
     fetchScripts();
